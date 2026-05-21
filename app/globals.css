@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-barlow: 'Barlow Condensed', sans-serif;
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --background: #0e0e10;
+  --surface: #1a1a1e;
+  --border: #2a2a30;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: #0e0e10;
+  color: #ffffff;
+  font-family: var(--font-dm-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0e0e10;
+  color: #ffffff;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0e0e10; }
+::-webkit-scrollbar-thumb { background: #2a2a30; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a42; }
+
+button, [role="button"], a, input, select, textarea {
+  min-height: 44px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+input[type="number"] { -moz-appearance: textfield; }
+
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.font-heading {
+  font-family: var(--font-barlow);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.stat-number {
+  font-family: var(--font-barlow);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card {
+  background-color: #1a1a1e;
+  border: 1px solid #2a2a30;
+  border-radius: 10px;
+}
+
+.amber-glow {
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fade-in 0.25s ease-out forwards;
+}
+
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+.timer-pulse { animation: timer-pulse 1.5s ease-in-out infinite; }
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-top    { padding-top:    env(safe-area-inset-top,    0px); }
+
+.pr-highlight {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
